@@ -63,7 +63,7 @@ Content-Type: application/json
 Ответ — `201 Created`, `Content-Type: application/json`:
 
 ```json
-{"result":"http://localhost:8080/1"}
+{"result":"http://localhost:8080/1C"}
 ```
 
 Принимаются абсолютные URL со схемой `http` или `https`. Некорректный JSON
@@ -72,7 +72,8 @@ Content-Type: application/json
 
 Короткий ID — последовательный счётчик, закодированный в base62 с алфавитом
 `0–9`, `a–z`, `A–Z`: после `9` идёт `a`, после `z` — `A`, после `Z` — `10`.
-Регистр имеет значение: `/a` и `/A` — разные ссылки. Счётчик обеспечивает
+Счётчик начинается со 100: первые короткие ID — `1C`, `1D`, `1E`.
+Регистр имеет значение: `/2a` и `/2A` — разные ссылки. Счётчик обеспечивает
 уникальность ID внутри процесса, а base62 позволяет записывать его компактно.
 
 Cookie `user_id` содержит случайный 128-битный ID и подпись HMAC-SHA256.
@@ -92,7 +93,7 @@ Cookie действует в течение сессии браузера и и�
 ```json
 [
   {
-    "short_url": "http://localhost:8080/1",
+    "short_url": "http://localhost:8080/1C",
     "original_url": "https://example.com/some/long/path"
   }
 ]

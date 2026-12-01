@@ -18,8 +18,9 @@ type Memory struct {
 
 func NewMemory() *Memory {
 	return &Memory{
-		urls:  make(map[string]string),
-		users: make(map[string][]URL),
+		nextID: 100,
+		urls:   make(map[string]string),
+		users:  make(map[string][]URL),
 	}
 }
 
@@ -29,8 +30,8 @@ func (m *Memory) Save(userID, originalURL string) URL {
 
 	var id string
 	for {
-		m.nextID++
 		id = encodeBase62(m.nextID)
+		m.nextID++
 		if _, exists := m.urls[id]; !exists {
 			break
 		}

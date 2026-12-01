@@ -12,19 +12,20 @@ func TestBase62IDs(t *testing.T) {
 	store := storage.NewMemory()
 
 	expected := map[int]string{
-		1:    "1",
-		9:    "9",
-		10:   "a",
-		35:   "z",
-		36:   "A",
-		61:   "Z",
-		62:   "10",
-		63:   "11",
+		100:  "1C",
+		101:  "1D",
+		123:  "1Z",
+		124:  "20",
+		134:  "2a",
+		159:  "2z",
+		160:  "2A",
+		185:  "2Z",
+		186:  "30",
 		3843: "ZZ",
 		3844: "100",
 	}
 
-	for value := 1; value <= 3844; value++ {
+	for value := 100; value <= 3844; value++ {
 		original := fmt.Sprintf("https://example.com/%d", value)
 		link := store.Save("user", original)
 
