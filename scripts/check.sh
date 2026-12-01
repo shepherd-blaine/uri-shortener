@@ -24,10 +24,16 @@ expect_status() {
     local expected="$1"
     shift
     local actual
+    local target="${!#}"
     actual=$(curl --silent --show-error --connect-timeout 3 --max-time 10 \
         --output "$body" --dump-header "$headers" --write-out '%{http_code}' "$@")
     if [[ "$actual" != "$expected" ]]; then
         echo "Ожидался HTTP $expected, получен $actual" >&2
+        echo "Запрос: $target" >&2
+        if [[ "$target" != "$base_url/"* ]]; then
+            echo "Адрес короткой ссылки отличается от адреса проверки: $base_url" >&2
+            echo 'Проверьте BASE_URL в настройках сервиса и перезапустите его.' >&2
+        fi
         cat "$body" >&2
         exit 1
     fi
