@@ -1,11 +1,47 @@
 package storage_test
 
 import (
+	"fmt"
 	"sync"
 	"testing"
 
 	"uri-shortener/internal/storage"
 )
+
+func TestBase62IDs(t *testing.T) {
+	store := storage.NewMemory()
+
+	expected := map[int]string{
+		1:    "1",
+		9:    "9",
+		10:   "a",
+		35:   "z",
+		36:   "A",
+		61:   "Z",
+		62:   "10",
+		63:   "11",
+		3843: "ZZ",
+		3844: "100",
+	}
+
+	for value := 1; value <= 3844; value++ {
+		original := fmt.Sprintf("https://example.com/%d", value)
+		link := store.Save("user", original)
+
+		want, check := expected[value]
+		if !check {
+			continue
+		}
+
+		if link.ID != want {
+			t.Fatalf("counter %d: expected ID %q, got %q", value, want, link.ID)
+		}
+
+		if got, ok := store.Get(want); !ok || got != original {
+			t.Fatalf("ID %q: expected URL %q, got %q (found=%v)", want, original, got, ok)
+		}
+	}
+}
 
 func TestConcurrentAccess(t *testing.T) {
 	store := storage.NewMemory()

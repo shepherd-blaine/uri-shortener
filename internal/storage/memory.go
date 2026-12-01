@@ -1,9 +1,8 @@
 package storage
 
-import (
-	"strconv"
-	"sync"
-)
+import "sync"
+
+const base62Alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 type URL struct {
 	ID          string
@@ -31,7 +30,7 @@ func (m *Memory) Save(userID, originalURL string) URL {
 	var id string
 	for {
 		m.nextID++
-		id = strconv.FormatUint(m.nextID, 36)
+		id = encodeBase62(m.nextID)
 		if _, exists := m.urls[id]; !exists {
 			break
 		}
@@ -57,4 +56,22 @@ func (m *Memory) List(userID string) []URL {
 
 	// Copy the slice so callers cannot change the stored user history.
 	return append([]URL(nil), m.users[userID]...)
+}
+
+func encodeBase62(value uint64) string {
+	// Any uint64 fits in at most 11 base62 digits.
+	var digits [11]byte
+	position := len(digits)
+
+	for {
+		position--
+		digits[position] = base62Alphabet[value%62]
+		value /= 62
+
+		if value == 0 {
+			break
+		}
+	}
+
+	return string(digits[position:])
 }
