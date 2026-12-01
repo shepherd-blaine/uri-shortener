@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"time"
 
+	"uri-shortener/internal/app"
 	"uri-shortener/internal/config"
 )
 
@@ -17,7 +18,7 @@ func main() {
 
 	server := &http.Server{
 		Addr:              cfg.Addr,
-		Handler:           http.NewServeMux(),
+		Handler:           app.New(cfg),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,
